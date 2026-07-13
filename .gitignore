@@ -1,0 +1,5 @@
+# Per-account session dirs (contain OAuth credentials — never commit)
+.sessions/
+
+# Ping logs and latest-* symlinks
+logs/

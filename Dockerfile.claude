@@ -1,0 +1,20 @@
+FROM debian:trixie-slim
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && \
+    apt-get install -y \
+      ca-certificates \
+      curl \
+      bash \
+      jq \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Claude Code (installs to ~/.local/bin)
+RUN curl -fsSL https://claude.ai/install.sh | bash
+
+ENV PATH="/root/.local/bin:${PATH}"
+
+RUN claude update
+
+WORKDIR /work

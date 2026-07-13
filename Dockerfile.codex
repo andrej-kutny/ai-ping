@@ -1,0 +1,22 @@
+FROM debian:trixie-slim
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && \
+    apt-get install -y \
+      ca-certificates \
+      curl \
+      bash \
+      jq \
+      bubblewrap \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install OpenAI Codex CLI, standalone binary — no Node.js needed (installs to ~/.local/bin)
+RUN curl -fsSL https://chatgpt.com/codex/install.sh | sh
+
+ENV PATH="/root/.local/bin:${PATH}"
+
+# NOTE: the codex binary installs under /root/.codex (CODEX_HOME's default), so
+# at run time we mount the session at a separate path (/session) and set
+# CODEX_HOME=/session — otherwise the mount would shadow the binary.
+WORKDIR /work
